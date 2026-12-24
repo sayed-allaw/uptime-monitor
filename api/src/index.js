@@ -106,7 +106,7 @@ async function start() {
       break;
     } catch (err) {
       if (attempt >= 10) throw err;
-      console.log(`[db] not ready (${err.message}), retry ${attempt}/10 in 3s`);
+      ${err.message || err.code}
       await new Promise((r) => setTimeout(r, 3000));
     }
   }
